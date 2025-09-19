@@ -97,6 +97,7 @@ export class Vec2 {
   }
 
   get polar() {
+    // atan can only handle top right quadrant, so need to adjust with atan2
     return new Polar2(this.length, Math.atan2(this.y, this.x))
   }
 
