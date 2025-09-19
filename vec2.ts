@@ -51,6 +51,10 @@ export class Vec2 {
     return this.sub(origin).angle
   }
 
+  towards(angle: number, length: number) {
+    return this.add(Angle.direction(angle).mult(length))
+  }
+
   get angle() {
     return this.polar.angle
   }
@@ -156,5 +160,9 @@ export class Angle {
 
   static degreesToRadians(degrees: number) {
     return Angle.turnsToRadians(degrees / 360)
+  }
+
+  static direction(angle: number) {
+    return new Vec2(Math.cos(angle), Math.sin(angle))
   }
 }
