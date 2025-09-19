@@ -80,6 +80,10 @@ export class Vec2 {
     return new Polar2(this.length, Math.atan2(this.y, this.x))
   }
 
+  get array() {
+    return [this.x, this.y]
+  }
+
   broadcast(other: VecOrNum, requireVec=false) {
     if (typeof(other) == "number") {
       if (requireVec) {
