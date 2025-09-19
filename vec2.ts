@@ -24,7 +24,6 @@ export class Vec2 {
   }
 
   dot(other: Vec2) {
-    other = this.broadcast(other)
     return (this.x * other.x) + (this.y * other.y)
   }
 
@@ -33,12 +32,17 @@ export class Vec2 {
   }
 
   rotate(angle: number) {
-    return this.polar.rotate(angle).vec
+    const cos = Math.cos(angle)
+    const sin = Math.sin(angle)
+    return new Vec2(this.x * cos - this.y * sin,
+                    this.x * sin + this.y * cos)
+    // return this.polar.rotate(angle).vec
   }
+    
 
   // angle in radians
   rotateAbout(angle: number, origin: Vec2) {
-    this.sub(origin).rotate(angle).add(origin)
+    return this.sub(origin).rotate(angle).add(origin)
   }
 
   get neg() {
@@ -59,7 +63,8 @@ export class Vec2 {
   }
 
   get magnitude() {
-    return Math.sqrt(this.dot(this))
+    return Math.hypot(this.x, this.y)
+    // return Math.sqrt(this.dot(this))
   }
 
   // rotate 90 degrees clockwise
@@ -72,7 +77,7 @@ export class Vec2 {
   }
 
   get polar() {
-    return new Polar2(Math.sqrt(this.length), Math.atan2(this.y, this.x))
+    return new Polar2(this.length, Math.atan2(this.y, this.x))
   }
 
   broadcast(other: VecOrNum, requireVec=false) {
