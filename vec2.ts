@@ -31,7 +31,10 @@ export class Vec2 {
     return this.sub(other).magnitude
   }
 
-  rotate(angle: number) {
+  rotate(angle: number, clockwise = true) {
+    if (!clockwise) {
+      angle = Angle.TAU - angle
+    }
     const cos = Math.cos(angle)
     const sin = Math.sin(angle)
     return new Vec2(this.x * cos - this.y * sin,
@@ -39,10 +42,17 @@ export class Vec2 {
     // return this.polar.rotate(angle).vec
   }
     
-
   // angle in radians
-  rotateAbout(angle: number, origin: Vec2) {
-    return this.sub(origin).rotate(angle).add(origin)
+  rotateAbout(origin: Vec2, angle: number, clockwise = true) {
+    return this.sub(origin).rotate(angle, clockwise).add(origin)
+  }
+
+  angleAbout(origin: Vec2) {
+    return this.sub(origin).angle
+  }
+
+  get angle() {
+    return this.polar.angle
   }
 
   get neg() {
