@@ -80,8 +80,12 @@ export class Vec2 {
     return new Polar2(this.length, Math.atan2(this.y, this.x))
   }
 
-  get array() {
+  get toArray() {
     return [this.x, this.y]
+  }
+
+  static fromArray(arr: [number, number]) {
+    return new Vec2(arr[0], arr[1])
   }
 
   broadcast(other: VecOrNum, requireVec=false) {
