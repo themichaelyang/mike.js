@@ -1,0 +1,137 @@
+type VecOrNum = Vec2 | number
+
+export class Vec2 {
+  constructor(public x: number, public y: number) {}
+
+  add(other: Vec2) {
+    other = this.broadcast(other)
+    return new Vec2(this.x + other.x, this.y + other.y)
+  }
+
+  sub(other: VecOrNum) {
+    other = this.broadcast(other)
+    return new Vec2(this.x - other.x, this.y - other.y)
+  }
+
+  mult(other: VecOrNum) {
+    other = this.broadcast(other)
+    return new Vec2(this.x * other.x, this.y * other.y)
+  }
+
+  div(other: VecOrNum) {
+    other = this.broadcast(other)
+    return new Vec2(this.x / other.x, this.y / other.y)
+  }
+
+  dot(other: Vec2) {
+    other = this.broadcast(other)
+    return (this.x * other.x) + (this.y * other.y)
+  }
+
+  distance(other: Vec2) {
+    return this.sub(other).magnitude
+  }
+
+  rotate(angle: number) {
+    return this.polar.rotate(angle).vec
+  }
+
+  // angle in radians
+  rotateAbout(angle: number, origin: Vec2) {
+    this.sub(origin).rotate(angle).add(origin)
+  }
+
+  get neg() {
+    return new Vec2(-this.x, -this.y)
+  }
+
+  get abs() {
+    return new Vec2(Math.abs(this.x), Math.abs(this.y))
+  }
+
+  get dup() {
+    // always creates a new Vector, so you can free it from the pool
+    return new Vec2(this.x, this.y)
+  }
+
+  get length() {
+    return this.magnitude
+  }
+
+  get magnitude() {
+    return Math.sqrt(this.dot(this))
+  }
+
+  // rotate 90 degrees clockwise
+  get right() {
+    return new Vec2(this.y, -this.x)
+  }
+
+  get unit() {
+    return this.div(this.magnitude)
+  }
+
+  get polar() {
+    return new Polar2(Math.sqrt(this.length), Math.atan2(this.y, this.x))
+  }
+
+  broadcast(other: VecOrNum, requireVec=false) {
+    if (typeof(other) == "number") {
+      if (requireVec) {
+        throw TypeError("Must be a Vec2!")
+      } else {
+        return new Vec2(other, other)
+      }
+    } else {
+      return other
+    }
+  }
+
+  toString() {
+    return `(${this.x.toFixed(4)}, ${this.y.toFixed(4)})`
+  }
+}
+
+export function vec(...params: number[]) {
+  if (params.length == 2) {
+    return new Vec2(params[0], params[1])
+  }
+  else {
+    throw new Error(`Invalid number of parameters! Received: ${params.length} parameters`)
+  }
+}
+
+export class Polar2 {
+  // angle in radians
+  constructor(public r: number, public angle: number) {}
+
+  rotate(rotation: number) {
+    return new Polar2(this.r, this.angle + rotation)
+  }
+
+  get vec() {
+    return new Vec2(this.r * Math.cos(this.angle), this.r * Math.sin(this.angle))
+  }
+}
+
+export class Angle {
+  static get TAU() {
+    return 2 * Math.PI
+  }
+
+  static radiansToTurns(radians: number) {
+    return radians / Angle.TAU
+  }
+
+  static turnsToRadians(turns: number) {
+    return turns * Angle.TAU
+  }
+
+  static radiansToDegrees(radians: number) {
+    return Angle.radiansToTurns(radians) * 360
+  }
+
+  static degreesToRadians(degrees: number) {
+    return Angle.turnsToRadians(degrees / 360)
+  }
+}

@@ -1,0 +1,112 @@
+export class Vec2 {
+  constructor(x, y) {
+    this.x = x;
+    this.y = y;
+  }
+  add(other) {
+    other = this.broadcast(other);
+    return new Vec2(this.x + other.x, this.y + other.y);
+  }
+  sub(other) {
+    other = this.broadcast(other);
+    return new Vec2(this.x - other.x, this.y - other.y);
+  }
+  mult(other) {
+    other = this.broadcast(other);
+    return new Vec2(this.x * other.x, this.y * other.y);
+  }
+  div(other) {
+    other = this.broadcast(other);
+    return new Vec2(this.x / other.x, this.y / other.y);
+  }
+  dot(other) {
+    other = this.broadcast(other);
+    return this.x * other.x + this.y * other.y;
+  }
+  distance(other) {
+    return this.sub(other).magnitude;
+  }
+  rotate(angle) {
+    return this.polar.rotate(angle).vec;
+  }
+  // angle in radians
+  rotateAbout(angle, origin) {
+    this.sub(origin).rotate(angle).add(origin);
+  }
+  get neg() {
+    return new Vec2(-this.x, -this.y);
+  }
+  get abs() {
+    return new Vec2(Math.abs(this.x), Math.abs(this.y));
+  }
+  get dup() {
+    return new Vec2(this.x, this.y);
+  }
+  get length() {
+    return this.magnitude;
+  }
+  get magnitude() {
+    return Math.sqrt(this.dot(this));
+  }
+  // rotate 90 degrees clockwise
+  get right() {
+    return new Vec2(this.y, -this.x);
+  }
+  get unit() {
+    return this.div(this.magnitude);
+  }
+  get polar() {
+    return new Polar2(Math.sqrt(this.length), Math.atan2(this.y, this.x));
+  }
+  broadcast(other, requireVec = false) {
+    if (typeof other == "number") {
+      if (requireVec) {
+        throw TypeError("Must be a Vec2!");
+      } else {
+        return new Vec2(other, other);
+      }
+    } else {
+      return other;
+    }
+  }
+  toString() {
+    return `(${this.x.toFixed(4)}, ${this.y.toFixed(4)})`;
+  }
+}
+export function vec(...params) {
+  if (params.length == 2) {
+    return new Vec2(params[0], params[1]);
+  } else {
+    throw new Error(`Invalid number of parameters! Received: ${params.length} parameters`);
+  }
+}
+export class Polar2 {
+  // angle in radians
+  constructor(r, angle) {
+    this.r = r;
+    this.angle = angle;
+  }
+  rotate(rotation) {
+    return new Polar2(this.r, this.angle + rotation);
+  }
+  get vec() {
+    return new Vec2(this.r * Math.cos(this.angle), this.r * Math.sin(this.angle));
+  }
+}
+export class Angle {
+  static get TAU() {
+    return 2 * Math.PI;
+  }
+  static radiansToTurns(radians) {
+    return radians / Angle.TAU;
+  }
+  static turnsToRadians(turns) {
+    return turns * Angle.TAU;
+  }
+  static radiansToDegrees(radians) {
+    return Angle.radiansToTurns(radians) * 360;
+  }
+  static degreesToRadians(degrees) {
+    return Angle.turnsToRadians(degrees / 360);
+  }
+}

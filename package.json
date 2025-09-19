@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "esbuild": "^0.25.10"
+  },
+  "scripts": {
+    "build": "esbuild --outdir=build ./vec2.js",
+    "watch": "esbuild --outdir=build --watch ./vec2.js"
+  }
+}
